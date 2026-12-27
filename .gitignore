@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+.pytest_cache/
+*.pyc
+.DS_Store
+.streamlit/secrets.toml
+data/*.csv
+data/*.zip
+!data/example_transactions.csv
+dist/
+node_modules/
+.vercel/
