@@ -23,8 +23,11 @@ def main():
         options = {"headless": True}
         if os.environ.get("BROWSER_EXECUTABLE"):
             options["executable_path"] = os.environ["BROWSER_EXECUTABLE"]
+        if os.environ.get("BROWSER_PROXY"):
+            options["proxy"] = {"server": os.environ["BROWSER_PROXY"]}
         browser = p.chromium.launch(**options)
-        page = browser.new_page(viewport={"width": 1440, "height": 1100})
+        page = browser.new_page(viewport={"width": 1440, "height": 1100},
+                                ignore_https_errors=os.environ.get("BROWSER_IGNORE_HTTPS_ERRORS") == "1")
         errors = []
         page.on("pageerror", lambda e: errors.append(str(e)))
         page.goto(url)

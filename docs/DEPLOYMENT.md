@@ -2,6 +2,17 @@
 
 This application is a **static site**. Training runs separately; the public demo runs the exported numerical trees in the browser. No database, backend server, API token, credit purchase or external model provider is needed.
 
+## Current live deployment
+
+- URL: **https://payment-fraud-explorer.vercel.app/**
+- Provider / account plan: **Vercel Hobby** in `ali-irtza's projects`.
+- Git-linked project: `payment-fraud-explorer`, production branch `main`.
+- Initial production release: `4ce09df22ed4442d8d26b756a1664ce5118e51de` (merged PR #1).
+- No paid services, database, API provider, purchased domain or new billing information was added.
+- Render static-site creation returned HTTP 402 requiring payment details; a subsequent service listing confirmed that no Render service was created. The deployment therefore uses the existing Vercel Hobby account.
+
+Verified public HTML, model JSON, metrics JSON and sample CSV return HTTP 200. The public page loads its model, shows real single-transaction predictions, and has the configured Content-Security-Policy header. Automated browser checks passed against both local and public builds, including CSV upload/export, malformed input, mobile overflow, no JavaScript errors and absence of inference/upload network requests. Public browser verification used the execution environment's outbound proxy; it did not change the deployed site's TLS or security settings.
+
 ## Build and serve locally
 
 ```bash

@@ -6,6 +6,8 @@
 
 Built by **Ali Irtza** · Python · pandas · scikit-learn · JavaScript · browser inference
 
+**[Open the live demo →](https://payment-fraud-explorer.vercel.app/)** · [Model card](docs/MODEL_CARD.md) · [Training source & attribution](data/README.md)
+
 ![Payment Fraud Explorer desktop interface](docs/demo-desktop.png)
 
 ## Try it
@@ -96,11 +98,11 @@ The classifier receives **only `type` and `amount`**, one-hot encoding type and 
 
 `npm run build` produces a static `dist/` folder: HTML, CSS, JavaScript, numeric model trees, evaluation metrics and the example CSV. It has no runtime server and no third-party browser requests. The browser reproduces the Python pipeline's preprocessing, tree traversal and sigmoid. Export is intentionally tied to scikit-learn 1.8.0 and checked against Python predictions, including values near tree boundaries.
 
-Deploy `dist/` to a free static host, with build command `npm run build`. A Vercel configuration is included as an alternative; keep the account on **Hobby**, use the included domain and do not enable paid add-ons. Free hosts have usage limits and can suspend access; this project does not promise unlimited free hosting.
+The live site uses **Vercel Hobby**, with the static build and browser security headers configured in `vercel.json`. It uses the included domain and no paid add-ons. Free hosts have usage limits and can suspend access; this project does not promise unlimited free hosting. Render was attempted but required payment information; no Render service was created.
 
 GitHub Actions runs Python tests on 3.11 and 3.12, JavaScript tests and the static build. Checks cover input bounds, CSV schema/quoting/size/rows, output export, time partition boundaries, threshold behavior, artifact corruption, evaluation counts and Python/browser prediction parity. Browser smoke checks cover single prediction, both illustrative examples, valid/invalid CSV uploads, download contents and mobile layout.
 
-To repeat the optional browser checks against the locally served app, install `requirements-browser.txt`, run `python -m playwright install chromium`, then run `BASE_URL=http://localhost:8000 python -m scripts.smoke_browser` (or set `BASE_URL` in your shell on Windows). The script also verifies that prediction and CSV processing make no network requests. Set `BROWSER_EXECUTABLE` to use an existing Chromium installation if needed.
+To repeat the optional browser checks, install `requirements-browser.txt`, run `python -m playwright install chromium`, then run `python -m scripts.smoke_browser` after building the app. The script starts a temporary local server automatically. Set `BASE_URL` to check an already running or deployed site instead. It also verifies that prediction and CSV processing make no network requests. Set `BROWSER_EXECUTABLE` to use an existing Chromium installation if needed.
 
 ## Repository map
 
