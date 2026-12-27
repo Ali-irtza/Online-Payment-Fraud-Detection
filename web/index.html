@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Ali Irtza's reproducible PaySim machine learning case study. Explore transaction review, CSV inference and honest temporal evaluation, entirely in your browser.">
+  <meta name="theme-color" content="#101d2b">
+  <title>Payment Fraud Explorer · Ali Irtza</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.mjs"></script>
+</head>
+<body>
+<header class="nav wrap">
+  <a class="brand" href="#"><span class="brandmark" aria-hidden="true">P<span>F</span></span> Payment Fraud Explorer</a>
+  <nav aria-label="Main navigation"><a href="#workspace">Try the model</a><a href="#evaluation">Evaluation</a><a href="https://github.com/Ali-irtza/Online-Payment-Fraud-Detection" target="_blank" rel="noopener noreferrer">GitHub ↗</a></nav>
+</header>
+<main>
+  <section class="hero wrap">
+    <div><p class="eyebrow">ALI IRTZA / TABULAR MACHINE LEARNING</p>
+      <h1>Review a payment.<br><span>Understand the trade-off.</span></h1>
+      <p class="intro">A hands-on look at fraud detection on simulated mobile-money transactions. Make a prediction, inspect the evidence, and see what the model misses.</p>
+      <div class="tags"><span>6.36M synthetic transactions</span><span>No API key</span><span>Runs on your device</span></div>
+    </div>
+    <aside class="case-note"><p class="eyebrow">THE QUESTION BEHIND THE MODEL</p><p class="pullquote">High accuracy.<br>But how much fraud<br>did it actually catch?</p><p>We measure precision, recall and ranking quality on a later time period, with the class imbalance intact.</p><a href="#evaluation">Read the measured results ↓</a></aside>
+  </section>
+  <div class="notice wrap"><strong>A simulation, with real limitations.</strong> Educational PaySim demo. Review suggestions are not proof of fraud; low scores do not establish safety. Use synthetic examples only.</div>
+  <section class="workspace wrap" id="workspace" aria-labelledby="workspace-title">
+    <div class="section-heading"><div><p class="eyebrow">01 / INTERACTIVE WORKSPACE</p><h2 id="workspace-title">What would the model review?</h2></div><p id="load-status" role="status">Loading the bundled model…</p></div>
+    <div class="work-grid">
+      <div class="panel inputs">
+        <h3>Try a transaction</h3><p>Two inputs, available before processing. Amounts use PaySim's unspecified local currency.</p>
+        <form id="transaction-form">
+          <label for="type">Transaction type</label><select id="type" name="type"><option>CASH_IN</option><option>CASH_OUT</option><option>DEBIT</option><option>PAYMENT</option><option selected>TRANSFER</option></select>
+          <label for="amount">Amount</label><div class="amount-input"><span aria-hidden="true">¤</span><input id="amount" name="amount" type="number" value="200000" min="0" max="100000000" step="0.01" required></div>
+          <button class="primary" id="check" disabled>Check transaction <span aria-hidden="true">→</span></button>
+        </form>
+        <p class="small">Or try an illustrative example:</p><div class="example-actions"><button id="example-normal" type="button" disabled>Payment · 250</button><button id="example-review" type="button" disabled>Cash out · 5 million</button></div>
+      </div>
+      <div class="panel output" aria-live="polite" aria-atomic="true">
+        <p class="eyebrow">MODEL OUTPUT</p><div class="result-symbol" aria-hidden="true">↗</div><h3 id="decision">Ready when you are</h3><p id="decision-note">Choose a transaction, then check how it compares with the fixed review threshold.</p>
+        <div class="score-row"><div><span>Model score</span><strong id="score">—</strong></div><div><span>Review threshold</span><strong id="threshold">—</strong></div></div>
+        <p class="small">The score is an uncalibrated ranking signal, not a verified probability of fraud.</p><p id="range-warning" class="warning" hidden>Outside the training amount range. This result is especially uncertain.</p>
+        <details><summary>What informed this suggestion?</summary><p>Only transaction type and amount. The model has no account history, identity or balance information. The threshold maximizes F1 on a separate validation period; it is not a banking policy.</p></details>
+      </div>
+    </div>
+    <div class="panel batch"><div><p class="eyebrow">BATCH REVIEW</p><h3>Have a few more examples?</h3><p>Check a synthetic CSV with exactly <code>type,amount</code>. Up to 5,000 rows / 1 MB. Keep names, IDs and account details out.</p><a href="example_transactions.csv" download>Download the example CSV ↓</a></div><div class="upload"><label for="csv-file">Choose a synthetic CSV</label><input type="file" id="csv-file" accept=".csv,text/csv" disabled><p class="small">CSV contents stay in this browser. No uploads, external inference API or analytics.</p></div><div id="batch-result" hidden><p id="batch-status" role="status"></p><div class="table-scroll"><table id="batch-table"><thead><tr><th>Type</th><th>Amount</th><th>Model score</th><th>Review?</th></tr></thead><tbody></tbody></table></div><p class="small">Preview shows up to 100 rows; the download includes every result and training-range warnings.</p><a id="download-results" class="button-link" download="review_results.csv">Download results ↓</a></div><p id="csv-error" class="error" role="alert" hidden></p></div>
+  </section>
+  <section class="evaluation wrap" id="evaluation" aria-labelledby="evaluation-title">
+    <div class="section-heading"><div><p class="eyebrow">02 / EVIDENCE, NOT JUST A SCORE</p><h2 id="evaluation-title">The results, including the misses.</h2></div><span class="pill">Later, held-out transactions</span></div>
+    <div class="metrics"><div><strong id="precision">—</strong><h3>Fraud precision</h3><p>Of review suggestions,<br>how many were fraud?</p></div><div><strong id="recall">—</strong><h3>Fraud recall</h3><p>Of all fraud cases,<br>how many were caught?</p></div><div><strong id="f1">—</strong><h3>Fraud F1</h3><p>A balance between<br>precision and recall.</p></div><div><strong id="ap">—</strong><h3>Average precision</h3><p>Ranking quality across<br>all review thresholds.</p></div></div>
+    <p class="evaluation-note" id="evaluation-note">Results will appear after loading the evaluation artifact.</p>
+    <div class="evidence-grid"><div class="panel"><h3>Precision–recall trade-off</h3><p class="small">The highlighted point is the fixed validation-selected threshold. Display curve is sampled; AP uses every test score.</p><svg id="pr-chart" viewBox="0 0 520 240" role="img" aria-label="Test precision recall curve"><line x1="45" y1="200" x2="495" y2="200" class="axis"/><line x1="45" y1="20" x2="45" y2="200" class="axis"/><text x="35" y="218">0</text><text x="488" y="218">1</text><text x="25" y="25">1</text><text x="255" y="237">Recall</text><text x="50" y="14">Precision</text><polyline id="pr-line"/><circle id="pr-point" r="5"/></svg></div><div class="panel"><h3>What happened on the test set?</h3><div class="confusion"><div><span>Fraud caught</span><strong id="tp">—</strong></div><div><span>Fraud missed</span><strong id="fn">—</strong></div><div><span>False alerts</span><strong id="fp">—</strong></div><div><span>Normal, below threshold</span><strong id="tn">—</strong></div></div><p class="small">A useful review queue needs both reliable alerts and coverage. This two-feature model has limited coverage.</p></div></div>
+    <details class="panel methodology"><summary>How training and evaluation work</summary><p>A histogram gradient boosting classifier is compared with logistic regression. Model selection uses validation average precision; the fixed threshold maximizes validation F1. The later test period is used only for final evaluation.</p><div class="table-scroll"><table><thead><tr><th>Partition</th><th>Simulated hours</th><th>Transactions</th><th>Fraud cases</th></tr></thead><tbody id="partition-rows"></tbody></table></div><p>All rows are used, without class sampling. A complete hour stays in one partition. The model uses only <code>type</code> and <code>amount</code>. Balances are excluded following the publisher's warning; account IDs, the existing fraud flag and the label are excluded too. The hour defines the split, not a model feature.</p><p>The browser runs the exported trees and preprocessing from the same Python model. Automated parity checks compare its scores with scikit-learn, including values near split boundaries.</p></details>
+    <div class="limits"><h3>Where this stops</h3><p>Synthetic data, only two features, no probability calibration and substantial missed fraud. Fraud prevalence changes across the simulated periods. There is no evidence of performance on real banking transactions. This is a reproducible learning project, not a production payment-control system.</p></div>
+  </section>
+</main>
+<footer class="wrap"><div><strong>Built by Ali Irtza</strong><p>Python · scikit-learn · browser inference</p></div><div><a href="https://github.com/Ali-irtza/Online-Payment-Fraud-Detection">Source & model card ↗</a><p>PaySim v2 · Edgar Lopez-Rojas · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></p><a href="https://www.kaggle.com/datasets/ealaxi/paysim1">Dataset & attribution ↗</a></div></footer>
+<noscript>This demo needs JavaScript for local model inference. The Python training pipeline and measured evaluation are available in the linked GitHub repository.</noscript>
+</body>
+</html>

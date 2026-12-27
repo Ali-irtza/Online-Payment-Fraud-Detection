@@ -1,0 +1,10 @@
+{
+  "name": "payment-fraud-explorer",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test web/tests/*.test.mjs"
+  },
+  "engines": {"node": ">=22"}
+}
